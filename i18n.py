@@ -110,6 +110,8 @@ def fmt(d, pattern: str, code: str | None = None) -> str:
     """strftime with localised %A %a %B %b. Works on date and datetime."""
     code = valid(code) if code else lang()
     wd, mo = d.weekday(), d.month - 1
+    # "%-d" (no zero padding) is not supported by strftime on Windows, so substitute the day ourselves.
+    pattern = pattern.replace("%-d", str(d.day))
     pattern = (pattern.replace("%A", _DAYS[code][wd]).replace("%a", _DAYS_SHORT[code][wd])
                .replace("%B", _MONTHS[code][mo]).replace("%b", _MONTHS_SHORT[code][mo]))
     return d.strftime(pattern)

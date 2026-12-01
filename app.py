@@ -1,7 +1,7 @@
 """LawVault entry point: session gate (tab state or cookie) -> navigation, presence and live notifications."""
 from pathlib import Path
 import streamlit as st
-import auth, calsync, db, i18n, jobs, notify, presence, session_cookie, subscription, ui
+import auth, calsync, db, i18n, jobs, mascot, notify, presence, session_cookie, subscription, ui
 from i18n import t
 from views import auth_ui, dashboard, cases_ui, calendar_ui, ai_ui, admin, settings, profile, account_menu, notifications_ui, legal_ui, files_ui, news_ui, detector_ui, tools_ui
 
@@ -114,6 +114,8 @@ with st.sidebar:
     account_menu.render(user, token, pages, unread)
     account_menu.nav(pages, GROUPS, nav.title)
     live_bar(token)
+    with st.container(key="side_mascot"):
+        mascot.render()
     account_menu.clock(user)
     account_menu.settings_link(pages)
     ai_activity(user["id"], nav.url_path)

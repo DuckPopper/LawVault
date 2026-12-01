@@ -143,14 +143,15 @@ def _overlay_pdf(data: bytes, draw) -> bytes:
         c = canvas.Canvas(buf, pagesize=(pw, ph))
         used = draw(c, i, pw, ph)
         c.save()
+        page = w.add_page(page)  # attach to the writer first (pypdf >= 7 requires it before transforming/merging)
         if used:
-            layer = PdfReader(io.BytesIO(buf.getvalue())).pages[0]
+            lw = PdfWriter()
+            layer = lw.add_page(PdfReader(io.BytesIO(buf.getvalue())).pages[0])
             if rot:  # draw upright on the page as the reader sees it
                 from pypdf import Transformation
                 layer.add_transformation(Transformation().rotate(-rot))
                 layer.mediabox = page.mediabox
             page.merge_page(layer)
-        w.add_page(page)
     return _write(w)
 
 
@@ -232,17 +233,17 @@ def _open_image(data: bytes):
 
 # ---------- signature ----------
 SIG_FONTS = {  # label -> candidate files (macOS, then common Linux paths); first that exists wins
-    "Classic": ["/System/Library/Fonts/Supplemental/SnellRoundhand.ttc", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"],
-    "Formal": ["/System/Library/Fonts/Supplemental/Apple Chancery.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"],
-    "Brush": ["/System/Library/Fonts/Supplemental/Brush Script.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"],
-    "Handwritten": ["/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"],
+    "Classic": ["/System/Library/Fonts/Supplemental/SnellRoundhand.ttc", "C:/Windows/Fonts/segoesc.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"],
+    "Formal": ["/System/Library/Fonts/Supplemental/Apple Chancery.ttf", "C:/Windows/Fonts/LHANDW.TTF", "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Italic.ttf"],
+    "Brush": ["/System/Library/Fonts/Supplemental/Brush Script.ttf", "C:/Windows/Fonts/BRUSHSCI.TTF", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"],
+    "Handwritten": ["/System/Library/Fonts/Supplemental/Bradley Hand Bold.ttf", "C:/Windows/Fonts/Inkfree.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"],
 }
 
 
 def _font(size: int, bold: bool = False, files: list[str] | None = None):
     from PIL import ImageFont
     for f in (files or ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/System/Library/Fonts/Helvetica.ttc",
-                        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]):
+                        "C:/Windows/Fonts/arialbd.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]):
         if Path(f).exists():
             try:
                 return ImageFont.truetype(f, size)
