@@ -115,7 +115,7 @@ html, body, [class*="st-"], button, input, textarea, select { -webkit-font-smoot
 /* ---------- chrome ---------- */
 [data-testid="stDecoration"]{ display:none; }
 [data-testid="stHeader"]{ background: transparent !important; }
-[data-testid="stMainBlockContainer"], .block-container{ max-width: 1320px; padding-top: 2.6rem; padding-bottom: 4rem; }
+[data-testid="stMainBlockContainer"], .block-container{ max-width: 100% !important; padding-top: 2.6rem; padding-bottom: 4rem; padding-left: 2rem; padding-right: 2rem; }
 h1{ font-weight: 650 !important; letter-spacing: -0.025em; font-size: 2rem !important; }
 h2, h3{ font-weight: 600 !important; letter-spacing: -0.015em; }
 hr{ border-color: var(--lv-border) !important; }
@@ -171,7 +171,7 @@ hr{ border-color: var(--lv-border) !important; }
 .st-key-acct [data-testid="stPopoverButton"]::before{ position:absolute; left:.65rem; top:50%; transform:translateY(-50%);
   width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   background:linear-gradient(135deg,#94dcd2,#367074); color:#0c1410; font-weight:700; font-size:.78rem; }
-.st-key-acct [data-testid="stPopoverButton"]::after{ position:absolute; top:-6px; right:-5px; min-width:18px; height:18px;
+.st-key-acct [data-testid="stPopoverButton"]::after{ position:absolute; top:-7px; right:4px; min-width:18px; height:18px;
   padding:0 5px; border-radius:9px; background: var(--lv-red); color:#fff; font-size:.66rem; font-weight:700;
   display:flex; align-items:center; justify-content:center; box-sizing:border-box; }
 [data-testid="stPopoverBody"]{ background: var(--lv-pop) !important; border:none !important;
@@ -431,7 +431,7 @@ h1, .lv-title{ font-size: 2.4rem !important; line-height:1.1; }
 .st-key-cal_mini [data-testid="stMarkdownContainer"]{ margin:0 !important; }
 .st-key-cal_mini [data-testid="stElementContainer"]{ display:flex; justify-content:center; }
 .st-key-cal_mini .stButton{ width:100%; display:flex; justify-content:center; }
-.st-key-cal_mini .stButton button{ width:100% !important; max-width:34px; min-width:0 !important; min-height:0 !important; height:auto; aspect-ratio:1; flex:none; padding:0 !important;
+.st-key-cal_mini .stButton button{ width:30px !important; max-width:30px; min-width:30px !important; height:30px !important; min-height:30px !important; aspect-ratio:auto; flex:none; padding:0 !important;
   border:none !important; background:transparent !important; border-radius:50% !important; box-shadow:none !important; min-width:0; }
 .st-key-cal_mini .stButton button p{ font-size:.85rem; font-weight:600; color:var(--lv-text) !important; font-variant-numeric:tabular-nums; }
 .st-key-cal_mini .stButton button:hover{ background:var(--lv-hover) !important; }
