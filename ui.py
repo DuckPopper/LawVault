@@ -517,6 +517,8 @@ h1, .lv-title{ font-size: 2.4rem !important; line-height:1.1; }
 .lv-pm-sub{ font-size:.78rem; color:var(--lv-muted); font-weight:600; padding:.45rem .2rem .25rem; }
 .st-key-pm_look{ padding:0 .3rem .2rem; }
 [class*="st-key-pm_st_"] button{ min-height:1.85rem !important; padding:.15rem .6rem !important; }
+[class*="st-key-pm_st_"] button{ justify-content:flex-start !important; text-align:left !important; }
+[class*="st-key-pm_st_"] button > div, [class*="st-key-pm_st_"] [data-testid="stMarkdownContainer"]{ justify-content:flex-start !important; text-align:left !important; }
 [class*="st-key-pm_st_"] button p{ font-size:.82rem !important; }
 [class*="st-key-pm_st_"] [data-testid="stIconMaterial"]{ font-size:1rem !important; }
 .lv-pm-label{ padding:.4rem .6rem .15rem !important; }
