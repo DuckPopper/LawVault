@@ -508,12 +508,12 @@ h1, .lv-title{ font-size: 2.4rem !important; line-height:1.1; }
 [data-testid="stSidebarUserContent"]{ overflow-x:hidden; overflow-y:auto; padding-bottom:.9rem !important; min-height:calc(100vh - 4.75rem); }
 [data-testid="stSidebarContent"]{ overflow-x:hidden !important; }
 [data-testid="stSidebarUserContent"], [data-testid="stSidebarContent"]{ scrollbar-width:thin; }
-/* mascot: grows into whatever room is left, anchored to the clock; hides itself when there is less than ~120px */
+/* mascot: grows into whatever room is left, anchored to the clock; hides itself when there is less than ~165px */
 [data-testid="stLayoutWrapper"]:has(> .st-key-side_mascot){ flex:1 1 0 !important; min-height:0 !important; position:relative; overflow:hidden;
   container-type:size; container-name:mascot; margin-top:auto; }
 .st-key-side_mascot{ position:absolute !important; left:0; right:0; bottom:0; height:auto !important; min-height:0 !important; }
 .st-key-side_mascot [data-testid="stElementContainer"], .st-key-side_mascot iframe{ display:block; width:100% !important; border:0; background:transparent; margin:0; }
-@container mascot (max-height:120px){ .st-key-side_mascot{ display:none !important; } }
+@container mascot (max-height:165px){ .st-key-side_mascot{ display:none !important; } }
 
 /* ---------- account flyout: appearance block and a compact availability list ---------- */
 .lv-pm-sub{ font-size:.78rem; color:var(--lv-muted); font-weight:600; padding:.45rem .2rem .25rem; }
