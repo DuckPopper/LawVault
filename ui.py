@@ -165,7 +165,9 @@ hr{ border-color: var(--lv-border) !important; }
 .st-key-acct [data-testid="stPopoverButton"] p{ margin:0; font-size:.78rem; line-height:1.3; color: var(--lv-muted) !important;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .st-key-acct [data-testid="stPopoverButton"] p::first-line{ font-weight:600; font-size:.9rem; color: var(--lv-text); }
-.st-key-acct [data-testid="stPopoverButton"] > div:last-child{ position:absolute; right:.7rem; }
+/* only the chevron is pinned right (newer Streamlit wraps text + chevron in one extra div, so never pin :last-child) */
+.st-key-acct [data-testid="stPopoverButton"] div:has(> span > [data-testid="stIconMaterial"]){ position:absolute; right:.7rem; }
+.st-key-acct [data-testid="stPopoverButton"] > div:has(> div + div){ min-width:0; }
 .st-key-acct [data-testid="stPopoverButton"]::before{ position:absolute; left:.65rem; top:50%; transform:translateY(-50%);
   width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   background:linear-gradient(135deg,#94dcd2,#367074); color:#0c1410; font-weight:700; font-size:.78rem; }
